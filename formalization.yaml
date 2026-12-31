@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 368: the largest prime factor of n(n+1) is at least c log n"
+  description: >-
+    Partial results for Erdős Problem 368. Lean 4 proofs that the largest prime factor F(n) of n(n+1) satisfies F(n) >= c log n for some c > 0 and all n >= 1, and the formal-conjectures variant erdos_368.variants.tendsto (F(n) tends to infinity, Pólya 1918). The conjectured bound F(n) >> (log n)^2 is not proved. The abc input is OpenAI's Lean formalization.
+  authors:
+    - "Thiago Campos"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Thiago Campos"
+  identifiers:
+    - name: "Thiago Campos"
+      orcid: "https://orcid.org/0009-0002-7393-953X"
+      role: "author and responsible maintainer"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N25", "11D75"]
+
+sources:
+  - title: "The abc conjecture — December 11, 2026"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI"
+    type: "article and formal proof"
+    relationship: "adapts"
+    license: "Apache-2.0 (Lean sources)"
+    note: >-
+      Supplies the Lean proof of the abc theorem (finite-obstruction theorem and its reduction
+      to classical abc), vendored under OAI/. The vendored copy includes the Lean v4.35.0-rc2
+      compatibility edits published by Steven Kearney in steven-khimba/palomar936 (Apache-2.0).
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures, 368.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/368.lean"
+    type: "formalization"
+    relationship: "formalizes"
+    license: "Apache-2.0"
+    note: "Source of the formal statements and of the definitions Nat.Full and F used here."
+    author_endorsement: "not-contacted"
+
+  - title: "steven-khimba/palomar936"
+    authors: ["Steven Kearney"]
+    id: "https://github.com/steven-khimba/palomar936/tree/54135e8a65b7e07f5342c5704538535021c88e47"
+    type: "formalization"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: "Steven Kearney's Lean v4.35.0-rc2 port of OpenAI's abc sources, reused here as the abc base."
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/steven-khimba/palomar936/tree/54135e8a65b7e07f5342c5704538535021c88e47"
+    relationship: "builds-on"
+    note: "Steven Kearney's Lean v4.35.0-rc2 port of OpenAI's abc sources, reused here as the abc base."
+
+status:
+  scope: >-
+    A logarithmic lower bound for the largest prime factor of n(n+1), and F(n) -> infinity. Partial results only: the conjectured lower bound of order (log n)^2 in Erdős Problem 368 is not proved.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos368.erdos_368_log_lower_bound"
+      file: "Erdos368Proof/Erdos368.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos368.erdos_368_log_lower_bound_all"
+      file: "Erdos368Proof/Erdos368.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos368.erdos_368.variants.tendsto"
+      file: "Erdos368Proof/Erdos368.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Grok Bot (Math Research agent)", "OpenAI Codex (ChatGPT sign-in, candidate brainstorming)"]
+      framework: "agent workflow with local Lean builds"
+      tool_setup: "Lean builds, axiom audits and registry duplicate checks on a local Windows PC (WSL)."
+      prompting_notes: "Directed by Thiago Campos."
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+  spend_usd: "subscription-based"
+  notes: "AI tools assisted with the Lean formalization and packaging; they are not authors."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers: ["none"]
+  notes: "Snapshot date: 2026-12-31 (CT). Build, axiom audit and leanchecker completed on Lean v4.35.0-rc2; no independent human review."
+
+alignment:
+  namespace: "Erdos368"
+  statements:
+    - source: "Erdős Problem 368: the largest prime factor of n(n+1) is at least c log n"
+      lean: "Erdos368.erdos_368_log_lower_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Erdős Problem 368: the largest prime factor of n(n+1) is at least c log n"
+      lean: "Erdos368.erdos_368_log_lower_bound_all"
+      module: "Solution"
+      status: "proved"
+    - source: "Erdős Problem 368: the largest prime factor of n(n+1) is at least c log n"
+      lean: "Erdos368.erdos_368.variants.tendsto"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  OpenAI (openai/math) for the Lean abc theorem; Steven Kearney (steven-khimba/palomar936) for the
+  Lean v4.35.0-rc2 port of those sources; The Formal Conjectures Authors for the statements and
+  definitions; and the cited mathematicians for the underlying arguments.

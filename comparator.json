@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos368.erdos_368_log_lower_bound",
+    "Erdos368.erdos_368_log_lower_bound_all",
+    "Erdos368.erdos_368.variants.tendsto"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
